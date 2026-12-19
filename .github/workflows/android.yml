@@ -20,16 +20,18 @@ jobs:
 
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Installer le JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Installer le SDK Android
-        uses: android-actions/setup-android@v3
+      # Le SDK Android est préinstallé sur les runners ubuntu-latest (licences acceptées) ;
+      # Gradle télécharge lui-même la plateforme 35 si elle manque.
+      - name: Vérifier le SDK Android
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms"
 
       - name: Configurer Gradle (avec cache)
         uses: gradle/actions/setup-gradle@v4
