@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/seriesListFragment">
+
+    <fragment
+        android:id="@+id/seriesListFragment"
+        android:name="fr.but.bibliotheque.ui.home.SeriesListFragment"
+        android:label="@string/title_series" />
+
+    <fragment
+        android:id="@+id/seriesDetailFragment"
+        android:name="fr.but.bibliotheque.ui.series.SeriesDetailFragment"
+        android:label="@string/title_series_detail">
+        <argument
+            android:name="seriesId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/seriesEditFragment"
+        android:name="fr.but.bibliotheque.ui.series.SeriesEditFragment"
+        android:label="@string/title_series_edit">
+        <argument
+            android:name="seriesId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/volumeEditFragment"
+        android:name="fr.but.bibliotheque.ui.volume.VolumeEditFragment"
+        android:label="@string/title_add_volume">
+        <argument
+            android:name="volumeId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="seriesId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="number"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="isbn"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scannerFragment"
+        android:name="fr.but.bibliotheque.ui.scan.ScannerFragment"
+        android:label="@string/title_scanner" />
+
+    <fragment
+        android:id="@+id/shoppingListFragment"
+        android:name="fr.but.bibliotheque.ui.shopping.ShoppingListFragment"
+        android:label="@string/title_shopping" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="fr.but.bibliotheque.ui.settings.SettingsFragment"
+        android:label="@string/title_settings" />
+</navigation>

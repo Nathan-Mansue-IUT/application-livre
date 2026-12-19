@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ma Bibliothèque</string>
+
+    <!-- Navigation -->
+    <string name="title_series">Mes séries</string>
+    <string name="title_shopping">À acheter</string>
+    <string name="title_settings">Paramètres</string>
+    <string name="title_series_detail">Série</string>
+    <string name="title_series_edit">Série</string>
+    <string name="title_add_volume">Ajouter un tome</string>
+    <string name="title_edit_volume">Modifier le tome</string>
+    <string name="title_scanner">Scanner un ISBN</string>
+
+    <!-- Actions -->
+    <string name="action_search">Rechercher</string>
+    <string name="action_filter">Filtrer</string>
+    <string name="action_filter_active">Filtrer (filtres actifs)</string>
+    <string name="action_sort">Trier</string>
+    <string name="action_show_grid">Afficher en grille</string>
+    <string name="action_show_list">Afficher en liste</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit_series">Modifier la série</string>
+    <string name="action_delete_series">Supprimer la série</string>
+    <string name="action_delete_volume">Supprimer le tome</string>
+    <string name="action_add_volume">Ajouter un tome</string>
+
+    <!-- Accueil -->
+    <string name="search_hint">Titre, série ou auteur</string>
+    <string name="sort_name">Nom</string>
+    <string name="sort_created_at">Date d\'ajout</string>
+    <string name="sort_progress">Progression</string>
+    <string name="empty_library">Votre bibliothèque est vide.\nAjoutez votre premier livre ou manga !</string>
+    <string name="no_result">Aucune série ne correspond à votre recherche.</string>
+    <string name="add_choice_title">Ajouter</string>
+    <string-array name="add_choices">
+        <item>Scanner un code-barres ISBN</item>
+        <item>Saisir un tome</item>
+        <item>Créer une série</item>
+    </string-array>
+    <string name="cover_description">Couverture</string>
+
+    <!-- Filtres -->
+    <string name="filter_title">Filtres</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_status">Statut</string>
+    <string name="filter_reading">Lecture</string>
+    <string name="filter_all">Tous</string>
+    <string name="filter_reset">Réinitialiser</string>
+
+    <!-- Libellés des énumérations -->
+    <string name="book_type_novel">Roman</string>
+    <string name="book_type_manga">Manga</string>
+    <string name="book_type_comic">BD</string>
+    <string name="book_type_other">Autre</string>
+    <string name="status_ongoing">En cours</string>
+    <string name="status_finished">Terminée</string>
+    <string name="status_complete">Complète</string>
+    <string name="reading_not_started">Non commencée</string>
+    <string name="reading_in_progress">En cours de lecture</string>
+    <string name="reading_read">Lue</string>
+
+    <!-- Progression -->
+    <plurals name="owned_out_of_total">
+        <item quantity="one">%1$d / %2$d tome possédé</item>
+        <item quantity="many">%1$d / %2$d tomes possédés</item>
+        <item quantity="other">%1$d / %2$d tomes possédés</item>
+    </plurals>
+    <plurals name="owned_ongoing">
+        <item quantity="one">%d tome possédé</item>
+        <item quantity="many">%d tomes possédés</item>
+        <item quantity="other">%d tomes possédés</item>
+    </plurals>
+    <plurals name="read_count">
+        <item quantity="one">%d tome lu</item>
+        <item quantity="many">%d tomes lus</item>
+        <item quantity="other">%d tomes lus</item>
+    </plurals>
+    <plurals name="series_missing">
+        <item quantity="one">Tome manquant : %s</item>
+        <item quantity="many">Tomes manquants : %s</item>
+        <item quantity="other">Tomes manquants : %s</item>
+    </plurals>
+    <string name="series_position">Vous en êtes au tome %d</string>
+    <string name="series_position_none">Aucun tome possédé</string>
+    <string name="series_next_to_read">Prochain à lire : tome %d</string>
+    <string name="series_next_to_read_none">Tous vos tomes sont lus</string>
+    <string name="series_type_and_status">%1$s · %2$s</string>
+    <string name="series_no_volume">Aucun tome dans cette série pour l\'instant.</string>
+
+    <!-- Tomes -->
+    <string name="volume_number">Tome %d</string>
+    <string name="volume_missing">Manquant</string>
+    <string name="volume_owned">Possédé</string>
+    <string name="volume_read">Lu</string>
+    <string name="volume_mark_owned">Je l\'ai</string>
+    <string name="volume_marked_owned">Tome %d ajouté à votre collection</string>
+    <string name="delete_volume_title">Supprimer ce tome ?</string>
+    <string name="delete_volume_message">Le tome sera retiré de votre bibliothèque.</string>
+    <string name="delete_series_title">Supprimer la série ?</string>
+    <plurals name="delete_series_message">
+        <item quantity="one">« %1$s » et son tome seront définitivement supprimés.</item>
+        <item quantity="many">« %1$s » et ses %2$d tomes seront définitivement supprimés.</item>
+        <item quantity="other">« %1$s » et ses %2$d tomes seront définitivement supprimés.</item>
+    </plurals>
+
+    <!-- Formulaire de tome -->
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_helper">Saisissez ou scannez le code, puis touchez la loupe</string>
+    <string name="field_isbn_lookup">Rechercher l\'ISBN</string>
+    <string name="field_series">Série</string>
+    <string name="field_series_helper">Laisser vide pour un livre seul</string>
+    <string name="field_number">Numéro du tome</string>
+    <string name="field_volume_title">Titre du tome</string>
+    <string name="field_author">Auteur</string>
+    <string name="field_type">Type</string>
+    <string name="field_total">Nombre total de tomes</string>
+    <string name="field_total_helper">Laisser vide si la série est en cours</string>
+    <string name="field_title">Titre</string>
+    <string name="scan_barcode">Scanner</string>
+    <string name="pick_cover">Choisir une image</string>
+    <string name="remove_cover">Retirer</string>
+    <string name="isbn_found">Informations récupérées, vérifiez-les avant d\'enregistrer.</string>
+    <string name="isbn_not_found">Livre introuvable : complétez les informations à la main.</string>
+    <string name="attach_title">Série existante</string>
+    <string name="attach_message">La série « %s » existe déjà. Voulez-vous y rattacher ce tome ?</string>
+    <string name="attach_confirm">Rattacher</string>
+    <string name="attach_decline">Créer une autre série</string>
+
+    <!-- Scanner -->
+    <string name="scan_instructions">Placez le code-barres du livre dans le cadre</string>
+    <string name="scan_found_title">Code-barres détecté</string>
+    <string name="scan_found_message">ISBN : %s</string>
+    <string name="scan_use">Utiliser</string>
+    <string name="scan_retry">Réessayer</string>
+    <string name="scan_permission_denied">L\'accès à la caméra est nécessaire pour scanner. Vous pouvez aussi saisir l\'ISBN à la main.</string>
+    <string name="scan_camera_unavailable">La caméra n\'est pas disponible sur cet appareil.</string>
+    <string name="scan_try_again">Réessayer</string>
+
+    <!-- À acheter -->
+    <string name="shopping_empty">Rien à acheter : toutes vos séries sont à jour.</string>
+    <string name="shopping_reason_missing">Tome %d · manquant</string>
+    <string name="shopping_reason_next">Tome %d · suivant</string>
+    <string name="shopping_mark_bought">Acheté</string>
+    <string name="shopping_bought">%1$s, tome %2$d ajouté à votre collection</string>
+
+    <!-- Paramètres -->
+    <string name="settings_data">Données</string>
+    <string name="settings_data_description">Vos données restent sur cet appareil. Exportez-les pour les sauvegarder ou les transférer.</string>
+    <string name="settings_export">Exporter la bibliothèque (JSON)</string>
+    <string name="settings_import">Importer une bibliothèque</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_about_text">Ma Bibliothèque suit vos séries de livres et de mangas. Aucun compte n\'est nécessaire et aucune donnée personnelle n\'est collectée. Les informations des livres sont fournies par Google Books à partir de l\'ISBN.</string>
+    <string name="settings_version">Version %s</string>
+    <string name="export_done">Export terminé (séries exportées : %d)</string>
+    <string name="import_done">Import terminé (séries importées : %d)</string>
+    <string name="import_confirm_title">Importer une bibliothèque ?</string>
+    <string name="import_confirm_message">Votre bibliothèque actuelle sera remplacée par le contenu du fichier.</string>
+    <string name="import_confirm_action">Choisir le fichier</string>
+
+    <!-- Erreurs -->
+    <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>
+    <string name="error_network">Connexion impossible. Vérifiez votre réseau.</string>
+    <string name="error_lookup_failed">Recherche impossible sans connexion : saisissez les informations à la main.</string>
+    <string name="error_file">Le fichier n\'a pas pu être lu ou écrit.</string>
+    <string name="error_invalid_backup">Ce fichier n\'est pas une bibliothèque exportée par l\'application.</string>
+    <string name="error_duplicate_volume">Ce numéro de tome existe déjà dans la série.</string>
+    <string name="error_read_without_owned">Un tome doit être possédé pour être marqué comme lu.</string>
+    <string name="error_title_required">Indiquez une série ou un titre</string>
+    <string name="error_series_title_required">Le titre est obligatoire</string>
+    <string name="error_number_invalid">Le numéro doit être un entier positif</string>
+    <string name="error_isbn_invalid">ISBN invalide (10 ou 13 chiffres)</string>
+    <string name="error_total_invalid">Le total doit être un entier positif</string>
+    <string name="error_total_below_volumes">Le total est inférieur au plus grand tome enregistré</string>
+    <string name="error_volume_not_found">Ce tome n\'existe plus.</string>
+</resources>

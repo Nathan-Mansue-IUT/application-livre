@@ -1,0 +1,94 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'fr.but.bibliotheque'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.but.bibliotheque'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildTypes {
+        debug {
+            // Produit le rapport de couverture : ./gradlew createDebugUnitTestCoverageReport
+            enableUnitTestCoverage true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    testOptions {
+        unitTests {
+            // Les ViewModels utilisent des identifiants de ressources (R.string) : pas d'appel Android réel.
+            returnDefaultValues = true
+        }
+    }
+
+    lint {
+        abortOnError true
+        warningsAsErrors false
+        checkReleaseBuilds true
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+}
+
+dependencies {
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.activity
+    implementation libs.androidx.fragment
+    implementation libs.material
+    implementation libs.androidx.constraintlayout
+
+    implementation libs.androidx.lifecycle.viewmodel
+    implementation libs.androidx.lifecycle.livedata
+    implementation libs.androidx.navigation.fragment
+    implementation libs.androidx.navigation.ui
+
+    implementation libs.androidx.room.runtime
+    annotationProcessor libs.androidx.room.compiler
+
+    implementation libs.retrofit
+    implementation libs.retrofit.converter.gson
+    implementation libs.gson
+
+    implementation libs.glide
+
+    implementation libs.androidx.camera.camera2
+    implementation libs.androidx.camera.lifecycle
+    implementation libs.androidx.camera.view
+    // Type ListenableFuture renvoyé par ProcessCameraProvider.getInstance() (appel depuis Java)
+    implementation libs.guava.listenablefuture
+    implementation libs.mlkit.barcode.scanning
+
+    testImplementation libs.junit
+    testImplementation libs.mockito.core
+    testImplementation libs.androidx.core.testing
+
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.ext.junit
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.espresso.core
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/action_search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+    <item
+        android:id="@+id/action_filter"
+        android:icon="@drawable/ic_filter"
+        android:title="@string/action_filter"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/action_sort"
+        app:showAsAction="ifRoom">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/sort_name"
+                    android:title="@string/sort_name" />
+                <item
+                    android:id="@+id/sort_created_at"
+                    android:title="@string/sort_created_at" />
+                <item
+                    android:id="@+id/sort_progress"
+                    android:title="@string/sort_progress" />
+            </group>
+        </menu>
+    </item>
+    <item
+        android:id="@+id/action_toggle_layout"
+        android:icon="@drawable/ic_view_grid"
+        android:title="@string/action_show_grid"
+        app:showAsAction="ifRoom" />
+</menu>
