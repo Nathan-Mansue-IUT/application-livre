@@ -8,6 +8,7 @@ import fr.but.bibliotheque.R;
 import fr.but.bibliotheque.data.async.ResultCallback;
 import fr.but.bibliotheque.data.image.CoverImageStore;
 import fr.but.bibliotheque.data.remote.BookMetadataProvider;
+import fr.but.bibliotheque.data.remote.MetadataUnavailableException;
 import fr.but.bibliotheque.data.repository.LibraryRepositories;
 import fr.but.bibliotheque.domain.form.VolumeForm;
 import fr.but.bibliotheque.domain.form.VolumeFormError;
@@ -173,7 +174,8 @@ public class VolumeEditViewModel extends BaseViewModel {
             @Override
             public void onError(Exception error) {
                 lookingUp.setValue(false);
-                showMessage(R.string.error_lookup_failed);
+                showMessage(isOffline(error) ? R.string.error_lookup_offline
+                        : R.string.error_lookup_unavailable);
             }
         });
     }
@@ -298,6 +300,12 @@ public class VolumeEditViewModel extends BaseViewModel {
             coverUrl.setValue(book.getCoverUrl());
         }
         showMessage(R.string.isbn_found);
+    }
+
+    private static boolean isOffline(Exception error) {
+        return error instanceof MetadataUnavailableException
+                && ((MetadataUnavailableException) error).getReason()
+                        == MetadataUnavailableException.Reason.NO_NETWORK;
     }
 
     private boolean isCurrentSeries(Series series) {

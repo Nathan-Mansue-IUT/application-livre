@@ -43,6 +43,9 @@ jobs:
         run: ./gradlew lintDebug
 
       - name: Construire l'APK
+        env:
+          # Facultatif : secret du dépôt ; sans lui, la recherche passe par Open Library.
+          GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
         run: ./gradlew assembleDebug
 
       - name: Renommer l'APK

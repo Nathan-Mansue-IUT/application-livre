@@ -166,10 +166,24 @@ public class VolumeEditViewModelTest {
         viewModel.lookUpIsbn(ISBN);
         verify(metadataProvider).findByIsbn(eq(ISBN), callback.capture());
 
-        callback.getValue().onError(new MetadataUnavailableException("offline", null));
+        callback.getValue().onError(new MetadataUnavailableException(
+                MetadataUnavailableException.Reason.NO_NETWORK, "offline", null));
 
         assertFalse(viewModel.isLookingUp().getValue());
-        assertEquals(R.string.error_lookup_failed,
+        assertEquals(R.string.error_lookup_offline,
+                viewModel.getMessage().getValue().peek().getTextId());
+    }
+
+    @Test
+    public void lookUpIsbn_withQuotaExceeded_saysServiceIsUnavailable() {
+        ArgumentCaptor<ResultCallback<Optional<BookMetadata>>> callback = metadataCallback();
+        viewModel.lookUpIsbn(ISBN);
+        verify(metadataProvider).findByIsbn(eq(ISBN), callback.capture());
+
+        callback.getValue().onError(new MetadataUnavailableException(
+                MetadataUnavailableException.Reason.SERVICE_UNAVAILABLE, "429", null));
+
+        assertEquals(R.string.error_lookup_unavailable,
                 viewModel.getMessage().getValue().peek().getTextId());
     }
 }
