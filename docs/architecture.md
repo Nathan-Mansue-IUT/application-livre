@@ -9,7 +9,7 @@ flowchart TD
     end
     subgraph DATA["Données — fr.but.bibliotheque.data"]
         R[Repositories<br/>interfaces] --> RI[Implémentations Room]
-        R --> API[BookMetadataProvider<br/>Google Books]
+        R --> API[BookMetadataProvider<br/>Google Books puis Open Library]
         R --> B[BackupRepository<br/>JSON]
     end
     subgraph DOMAIN["Domaine — fr.but.bibliotheque.domain (Java pur)"]
@@ -176,23 +176,38 @@ La règle « lu ⇒ possédé » est garantie par la classe `Volume`.
 
 ## 5. API de métadonnées
 
-**Choix : Google Books API** (`https://www.googleapis.com/books/v1/volumes?q=isbn:<ISBN>`).
+**Choix : Google Books, avec repli automatique sur Open Library.** `FallbackMetadataProvider`
+interroge Google Books ; si la requête échoue ou ne trouve rien, il interroge Open Library. Le
+reste de l'application ne voit qu'un seul `BookMetadataProvider`.
 
-- Pas de clé nécessaire pour un usage personnel à faible volume ; aucune clé n'est donc
-  versionnée. Les requêtes sans clé sont soumises à un quota quotidien : à vérifier dans les
-  conditions d'utilisation des API Google avant une diffusion publique.
+Pourquoi deux sources : sans clé, toutes les requêtes Google Books partagent un quota quotidien
+anonyme, constaté épuisé en décembre 2026 (réponse HTTP 429 « Quota exceeded … Queries per
+day ») ; la recherche échouait alors même avec une connexion. Open Library est gratuite, sans
+clé, et connaît les éditions françaises courantes (par exemple « Naruto, tome 1 »,
+ISBN 9782871294146).
+
+### Google Books (`https://www.googleapis.com/books/v1/volumes?q=isbn:<ISBN>`)
+
+- Clé **facultative**, jamais versionnée : `googleBooksApiKey=...` dans `local.properties`, ou
+  secret `GOOGLE_BOOKS_API_KEY` du dépôt GitHub pour l'APK construit par la CI. Une clé donne un
+  quota propre au projet. Une clé Android est lisible dans l'APK : la restreindre à l'API Books
+  et au paquet `fr.but.bibliotheque` dans la console Google Cloud.
 - Bonne couverture des éditions françaises de mangas et de BD (titre, auteurs, couverture). Le
   numéro de tome est rarement fourni à part : il est extrait du titre / sous-titre par
   `VolumeTitleParser`, ou lu dans `seriesInfo.bookDisplayNumber` quand il existe.
 - Les liens de couverture `http://` sont réécrits en `https://` (Android bloque le trafic en clair).
-- Alternative évaluée : **Open Library** (`/isbn/<ISBN>.json`), libre et sans quota strict mais
-  plus pauvre pour les mangas français. Elle peut remplacer Google Books en implémentant
-  `BookMetadataProvider`.
+### Open Library (`https://openlibrary.org/api/books?bibkeys=ISBN:<ISBN>&format=json&jscmd=data`)
+
+- Sans clé ; l'application s'identifie par un `User-Agent` générique, comme le demande
+  Open Library, sans aucune donnée personnelle.
+- Le titre (« Naruto, tome 1 ») est découpé par `VolumeTitleParser`. Les auteurs de mangas sont
+  parfois en écriture japonaise : le champ reste modifiable avant l'enregistrement.
 - Confidentialité (NF06) : seul l'ISBN est transmis ; aucune donnée personnelle, aucun
   identifiant d'appareil.
 
-En cas d'échec réseau (NF03), le formulaire reste utilisable et l'utilisateur est invité à saisir
-les informations à la main.
+En cas d'échec (NF03), le formulaire reste utilisable et le message distingue l'absence de
+connexion (« Pas de connexion Internet ») d'un service qui refuse de répondre (« Le service de
+recherche ne répond pas pour le moment »).
 
 ## 6. Gestion des erreurs (NF05)
 

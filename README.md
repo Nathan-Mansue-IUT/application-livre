@@ -3,7 +3,7 @@
 Application Android (Java) de gestion d'une bibliothèque personnelle de livres et de mangas :
 regroupement automatique par série, suivi des tomes possédés et lus, détection des tomes
 manquants et liste « à acheter ». Tout fonctionne hors ligne, sans compte ; seul l'ISBN est
-envoyé à Google Books pour pré-remplir les informations d'un livre.
+envoyé à Google Books ou Open Library pour pré-remplir les informations d'un livre.
 
 Projet de BUT Informatique — voir le cahier des charges pour le contexte.
 
@@ -43,6 +43,19 @@ dossier `jbr`). Un JDK plus récent (24, 25, 27…) n'est pas supporté par cett
 
 Le fichier `local.properties` (chemin du SDK) est créé automatiquement par Android Studio ; il
 n'est pas versionné.
+
+### Clé Google Books (facultative)
+
+Sans clé, la recherche par ISBN fonctionne grâce à Open Library (le quota anonyme de Google Books
+est généralement épuisé). Pour profiter aussi de Google Books :
+
+1. Console Google Cloud → créer un projet → activer « Books API » → *Identifiants* → créer une
+   clé d'API, restreinte à la Books API.
+2. En local : ajouter `googleBooksApiKey=VOTRE_CLE` dans `local.properties`.
+3. Pour l'APK de la CI : *Settings → Secrets and variables → Actions* du dépôt GitHub → secret
+   `GOOGLE_BOOKS_API_KEY`.
+
+Ne jamais écrire la clé dans un fichier versionné.
 
 ## Tests et qualité
 

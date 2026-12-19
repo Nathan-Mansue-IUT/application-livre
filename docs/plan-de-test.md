@@ -38,7 +38,8 @@ Remplir la colonne « Obtenu » (OK / KO + remarque) à chaque recette.
 |----|----------|--------|------------------|--------|
 | I1 | F04 | Saisir l'ISBN d'un manga connu → loupe | Série, numéro, titre, auteur et couverture pré-remplis | |
 | I2 | NF05 | Saisir « 1234567890123 » → loupe | « ISBN invalide (10 ou 13 chiffres) », aucun appel réseau | |
-| I3 | NF03 | Mode avion → saisir un ISBN valide → loupe | « Recherche impossible sans connexion : saisissez les informations à la main », le formulaire reste utilisable | |
+| I3 | NF03 | Mode avion → saisir un ISBN valide → loupe | « Pas de connexion Internet : saisissez les informations à la main », le formulaire reste utilisable | |
+| I3b | F04 | Sans clé Google Books, en Wi-Fi → ISBN 9782871294146 → loupe | Série « Naruto », tome 1, couverture pré-remplis (réponse d'Open Library) | |
 | I4 | F05 | Accueil → (+) → Scanner → viser le code-barres d'un livre | Dialogue « Code-barres détecté » ; « Utiliser » ouvre le formulaire pré-rempli | |
 | I5 | F05 | Refuser l'autorisation caméra | Message expliquant que la caméra est nécessaire, bouton « Réessayer » | |
 | I6 | F06 | Formulaire → « Choisir une image » → choisir une photo | La couverture s'affiche dans le formulaire puis dans la liste | |

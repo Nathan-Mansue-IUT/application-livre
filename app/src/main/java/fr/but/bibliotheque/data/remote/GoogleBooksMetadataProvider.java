@@ -10,8 +10,10 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 /**
- * {@link BookMetadataProvider} using the public Google Books API, which needs no key for a
- * personal use and has good coverage of French mangas and comics.
+ * {@link BookMetadataProvider} using the Google Books API, which has good coverage of French
+ * mangas and comics. Without API key, requests share a common daily quota that is often
+ * exhausted: the provider is therefore backed by Open Library (see {@link
+ * FallbackMetadataProvider}).
  */
 public class GoogleBooksMetadataProvider implements BookMetadataProvider {
 
@@ -21,21 +23,25 @@ public class GoogleBooksMetadataProvider implements BookMetadataProvider {
 
     private final GoogleBooksApi api;
     private final GoogleBooksMapper mapper;
+    private final Optional<String> apiKey;
 
     /**
      * Creates the provider.
      *
      * @param api the Retrofit client
      * @param mapper converts the answers
+     * @param apiKey the personal API key, empty to use the shared anonymous quota
      */
-    public GoogleBooksMetadataProvider(GoogleBooksApi api, GoogleBooksMapper mapper) {
+    public GoogleBooksMetadataProvider(GoogleBooksApi api, GoogleBooksMapper mapper,
+            Optional<String> apiKey) {
         this.api = api;
         this.mapper = mapper;
+        this.apiKey = apiKey;
     }
 
     @Override
     public void findByIsbn(String isbn, ResultCallback<Optional<BookMetadata>> callback) {
-        api.search(ISBN_QUERY_PREFIX + isbn, MAX_RESULTS)
+        api.search(ISBN_QUERY_PREFIX + isbn, MAX_RESULTS, apiKey.orElse(null))
                 .enqueue(new Callback<GoogleBooksResponse>() {
                     @Override
                     public void onResponse(@NonNull Call<GoogleBooksResponse> call,
@@ -47,6 +53,7 @@ public class GoogleBooksMetadataProvider implements BookMetadataProvider {
                     public void onFailure(@NonNull Call<GoogleBooksResponse> call,
                             @NonNull Throwable error) {
                         callback.onError(new MetadataUnavailableException(
+                                MetadataUnavailableException.Reason.NO_NETWORK,
                                 "Google Books unreachable", error));
                     }
                 });
@@ -59,6 +66,7 @@ public class GoogleBooksMetadataProvider implements BookMetadataProvider {
             callback.onSuccess(Optional.empty());
         } else if (!response.isSuccessful() || body == null) {
             callback.onError(new MetadataUnavailableException(
+                    MetadataUnavailableException.Reason.SERVICE_UNAVAILABLE,
                     "Google Books answered " + response.code(), null));
         } else {
             callback.onSuccess(mapper.toMetadata(isbn, body.getItems()));

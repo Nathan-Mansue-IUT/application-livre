@@ -153,7 +153,7 @@
     <string name="settings_export">Exporter la bibliothèque (JSON)</string>
     <string name="settings_import">Importer une bibliothèque</string>
     <string name="settings_about">À propos</string>
-    <string name="settings_about_text">Ma Bibliothèque suit vos séries de livres et de mangas. Aucun compte n\'est nécessaire et aucune donnée personnelle n\'est collectée. Les informations des livres sont fournies par Google Books à partir de l\'ISBN.</string>
+    <string name="settings_about_text">Ma Bibliothèque suit vos séries de livres et de mangas. Aucun compte n\'est nécessaire et aucune donnée personnelle n\'est collectée. Les informations des livres sont fournies par Google Books ou Open Library à partir de l\'ISBN.</string>
     <string name="settings_version">Version %s</string>
     <string name="export_done">Export terminé (séries exportées : %d)</string>
     <string name="import_done">Import terminé (séries importées : %d)</string>
@@ -164,7 +164,8 @@
     <!-- Erreurs -->
     <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>
     <string name="error_network">Connexion impossible. Vérifiez votre réseau.</string>
-    <string name="error_lookup_failed">Recherche impossible sans connexion : saisissez les informations à la main.</string>
+    <string name="error_lookup_offline">Pas de connexion Internet : saisissez les informations à la main.</string>
+    <string name="error_lookup_unavailable">Le service de recherche ne répond pas pour le moment : saisissez les informations à la main.</string>
     <string name="error_file">Le fichier n\'a pas pu être lu ou écrit.</string>
     <string name="error_invalid_backup">Ce fichier n\'est pas une bibliothèque exportée par l\'application.</string>
     <string name="error_duplicate_volume">Ce numéro de tome existe déjà dans la série.</string>
